@@ -164,3 +164,16 @@ sh scripts/manage.sh check
 ### 安全与故障排查
 
 工具执行必须有白名单、超时、输出大小和文件路径边界。日志只记录脱敏元数据，不记录 API Key、Cookie 和完整敏感正文。任务卡住时检查 worker、队列、数据库和最后一个事件；模型失败时核对 provider、endpoint、model、额度和 request ID；502 错误时检查进程监听、反向代理和服务日志。
+
+## 源码审计记录（2026-09-14）
+
+以下内容来自实际源码，而非目录推测：
+
+- 后端入口是 `backend/src/main/java/com/dongclaw/backend/DongclawBackendApplication.java`，使用 Spring Boot 3.5.4、Java 21、MyBatis；启用 `@EnableAsync` 和 `@EnableScheduling`。
+- 后端源码位于 `backend/src/main/java/com/dongclaw/backend/module`，当前统计 77 个 Controller，覆盖 AI 连接/模型/任务/计费、助手、认证、设备、会话、文件、积分、支付、Skill、设置、系统和用户等模块。
+- `database/migrations/` 包含 001–055 迁移。核心表包括 `users`、`usb_devices`、`device_bindings`、`point_accounts`、`point_transactions`、`recharge_orders`、`ai_tasks` 和 `client_releases`，另有验证码、会话、支付、模型价格、助手、Skill、文件和成果相关表。
+- `backend/src/main/resources/application.yml` 默认 API 端口为 18080，开发数据库为 `127.0.0.1:3306/dongclaw`，前端 CORS 默认允许 5173/5174。
+- 客户端是 Electron 43 + Vue 3 + TypeScript + Vite，入口和 IPC 逻辑在 `client/src/electron/main.ts`；包含便携布局、设备指纹、授权、存储、成果导入导出、视频生成、自检和发布迁移。
+- `scripts/manage.py` 的真实入口是 `check`、`start backend/client`、`test all` 和 `build all`；客户端默认预览端口为 5174。
+
+根目录旧 README 中关于“管理员前端尚未建立”的文字与当前目录状态存在历史漂移，应以 Controller 和实际文件为准；手机渠道生产连通性、上游 AI、支付和管理员页面完整联调仍需外部凭据或进一步验收。
