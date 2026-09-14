@@ -1,0 +1,172 @@
+.tree {
+  position: relative;
+  display: grid;
+  width: var(--dc-sidebar-width);
+  flex: none;
+  overflow: hidden;
+  border-right: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.tree__search {
+  position: relative;
+  padding: var(--dc-space-3);
+  border-bottom: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+}
+
+.tree__search-icon {
+  position: absolute;
+  z-index: 1;
+  top: 30px;
+  left: 24px;
+  width: 15px;
+  height: 15px;
+  color: var(--dc-text-sub);
+  transform: translateY(-50%);
+}
+
+.tree__search .dc-input {
+  padding-left: 36px;
+  background: var(--dc-surface);
+}
+
+.tree__body { padding: var(--dc-space-3) var(--dc-space-3) var(--dc-space-6); }
+
+.tree__group {
+  display: grid;
+  gap: var(--dc-space-1);
+  margin-bottom: var(--dc-space-4);
+}
+
+.tree__group > .dc-section-label { padding: var(--dc-space-1) var(--dc-space-3); }
+
+.tree__group-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dc-space-2);
+  padding: var(--dc-space-2) var(--dc-space-3);
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface);
+  color: var(--dc-text-sub);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dc-transition), border-color var(--dc-transition), color var(--dc-transition);
+}
+
+.tree__group-toggle:hover {
+  border-color: var(--dc-border-strong);
+  background: var(--dc-hover);
+  color: var(--dc-text);
+}
+
+.tree__group-toggle .dc-section-label {
+  padding: 0;
+  color: inherit;
+}
+
+.tree__group-toggle svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--dc-text-disabled);
+}
+
+.tree__group-content {
+  display: grid;
+  gap: var(--dc-space-1);
+  padding-top: var(--dc-space-2);
+}
+
+.tree__row {
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  align-items: center;
+  gap: var(--dc-space-2);
+  padding: var(--dc-space-2) var(--dc-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--dc-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dc-transition), border-color var(--dc-transition), color var(--dc-transition);
+}
+
+.tree__row:hover { background: var(--dc-hover); }
+
+.tree__row--active {
+  border-color: transparent;
+  background: var(--dc-surface-strong);
+  color: var(--dc-text);
+}
+
+.tree__row--child { padding-left: var(--dc-space-8); }
+
+.tree__session {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+  line-height: 1.35;
+}
+
+.tree__chevron {
+  display: inline-flex;
+  width: 14px;
+  flex: none;
+  color: var(--dc-text-disabled);
+}
+
+.tree__chevron svg {
+  width: 12px;
+  height: 12px;
+}
+
+.tree__children {
+  display: grid;
+  gap: 2px;
+}
+
+.tree__note { padding: var(--dc-space-2) var(--dc-space-3) var(--dc-space-2) var(--dc-space-8); }
+
+.tree__note--group { padding-left: var(--dc-space-3); }
+
+.tree__state {
+  padding: var(--dc-space-4) var(--dc-space-3);
+  color: var(--dc-text-sub);
+  font-size: var(--dc-text-sm);
+}
+
+.tree__state--error { color: var(--dc-danger); }
+
+.tree__create {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dc-space-2);
+  padding: var(--dc-space-2);
+  border: 1px dashed var(--dc-border-strong);
+  border-radius: var(--dc-radius-sm);
+  margin: var(--dc-space-2);
+  background: var(--dc-surface);
+  color: var(--dc-text-sub);
+  cursor: pointer;
+  font-size: var(--dc-text-sm);
+}
+
+.tree__create svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tree__create:hover {
+  border-color: var(--dc-accent);
+  background: var(--dc-accent-tint);
+  color: var(--dc-accent-strong);
+}

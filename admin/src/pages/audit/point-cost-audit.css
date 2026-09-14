@@ -1,0 +1,23 @@
+.audit-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 18px;
+}
+
+.audit-toolbar__field { display: grid; gap: 7px; min-width: 210px; }
+.audit-toolbar__field span { color: var(--el-text-color-regular); font-size: 13px; font-weight: 600; }
+.audit-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.audit-summary .el-tag { height: auto; padding: 7px 10px; white-space: normal; }
+.audit-error { margin-bottom: 18px; }
+.audit-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+.audit-detail-grid div { min-width: 0; }
+.audit-detail-grid dt { color: var(--el-text-color-secondary); font-size: 12px; }
+.audit-detail-grid dd { margin: 5px 0 0; color: var(--el-text-color-primary); font-weight: 600; }
+.audit-resolution-note { max-width: 680px; white-space: normal; }
+
+@media (max-width: 760px) {
+  .audit-toolbar { align-items: stretch; flex-direction: column; }
+  .audit-detail-grid { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,37 @@
+.dc-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dc-space-3);
+}
+
+.dc-row--between { justify-content: space-between; }
+
+.dc-stack {
+  display: grid;
+  gap: var(--dc-space-4);
+}
+
+.dc-grow {
+  min-width: 0;
+  flex: 1;
+}
+
+.dc-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dc-scroll {
+  min-height: 0;
+  overflow: auto;
+}
+
+.dc-visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

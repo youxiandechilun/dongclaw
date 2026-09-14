@@ -1,0 +1,41 @@
+{
+  "python": "3.12.10",
+  "packages": [
+    {
+      "distribution": "openpyxl",
+      "version": "3.1.5",
+      "import_name": "openpyxl",
+      "purpose": "Excel 工作簿读写"
+    },
+    {
+      "distribution": "python-docx",
+      "version": "1.2.0",
+      "import_name": "docx",
+      "purpose": "Word 文档读写"
+    },
+    {
+      "distribution": "python-pptx",
+      "version": "1.0.2",
+      "import_name": "pptx",
+      "purpose": "PowerPoint 演示文稿生成"
+    },
+    {
+      "distribution": "reportlab",
+      "version": "4.4.4",
+      "import_name": "reportlab",
+      "purpose": "中文 PDF 文档生成"
+    },
+    {
+      "distribution": "pypdf",
+      "version": "6.16.1",
+      "import_name": "pypdf",
+      "purpose": "PDF 合并、拆分与文本提取"
+    },
+    {
+      "distribution": "Pillow",
+      "version": "12.3.0",
+      "import_name": "PIL",
+      "purpose": "图片读取、转换与基础处理"
+    }
+  ]
+}

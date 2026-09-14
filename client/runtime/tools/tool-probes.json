@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "probes": [
+    {
+      "id": "python-runtime",
+      "label": "内置 Python",
+      "roots": ["python"],
+      "localCheckKey": "PYTHON_RUNTIME",
+      "executable": "python/python.exe",
+      "arguments": ["--version"],
+      "expectedOutput": "Python 3.12",
+      "successDetail": "U 盘内置 Python 可执行"
+    },
+    {
+      "id": "ripgrep",
+      "label": "内置 rg",
+      "roots": ["rg"],
+      "localCheckKey": "RIPGREP",
+      "executable": "rg/rg.exe",
+      "arguments": ["--version"],
+      "expectedOutput": "ripgrep 14.1.1",
+      "successDetail": "U 盘 ripgrep 可执行"
+    },
+    {
+      "id": "office-artifacts",
+      "label": "办公文档与成果工具",
+      "roots": ["artifact"],
+      "localCheckKey": "OFFICE_PYTHON_PACKAGES",
+      "executable": "python/python.exe",
+      "arguments": [
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib, sys, openpyxl, docx, pptx, reportlab, pypdf, PIL; assert pathlib.Path(sys.argv[1]).is_file() and pathlib.Path(sys.argv[2]).is_file(); print('ARTIFACT_TOOLS_OK')",
+        "{tools}/artifact/create_artifact.py",
+        "{tools}/artifact/preview_artifact.py"
+      ],
+      "expectedOutput": "ARTIFACT_TOOLS_OK",
+      "successDetail": "Word、Excel、PDF、PPT 与成果生成、预览工具可用"
+    },
+    {
+      "id": "ffmpeg",
+      "label": "FFmpeg",
+      "roots": ["ffmpeg"],
+      "localCheckKey": "MEDIA_TOOLS",
+      "executable": "ffmpeg/bin/ffmpeg.exe",
+      "arguments": ["-hide_banner", "-version"],
+      "expectedOutput": "ffmpeg version",
+      "successDetail": "U 盘 FFmpeg 可执行"
+    },
+    {
+      "id": "ffprobe",
+      "label": "FFprobe",
+      "roots": [],
+      "localCheckKey": "MEDIA_TOOLS",
+      "executable": "ffmpeg/bin/ffprobe.exe",
+      "arguments": ["-hide_banner", "-version"],
+      "expectedOutput": "ffprobe version",
+      "successDetail": "U 盘 FFprobe 可执行"
+    }
+  ]
+}

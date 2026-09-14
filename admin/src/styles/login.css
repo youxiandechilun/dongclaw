@@ -1,0 +1,105 @@
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(460px, 1.1fr) minmax(440px, 0.9fr);
+  width: 100%;
+  min-height: 100%;
+  padding: 34px;
+  background: radial-gradient(circle at 14% 5%, #ffe4d6 0, rgba(255, 228, 214, 0) 38%), var(--dc-bg);
+}
+.login-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 68px);
+  padding: 34px 7vw 30px 3vw;
+}
+.login-mark {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.login-brand {
+  margin: 0 0 14px;
+  font-size: 21px;
+  font-weight: 680;
+}
+.login-story h1 {
+  max-width: 690px;
+  margin: 0;
+  font-size: clamp(40px, 4.4vw, 70px);
+  line-height: 1.08;
+  font-weight: 610;
+  letter-spacing: -0.04em;
+}
+.login-story-copy {
+  max-width: 590px;
+  margin: 24px 0 0;
+  color: #66564d;
+  font-size: 16px;
+}
+.login-trust {
+  display: flex;
+  gap: 24px;
+  color: var(--dc-muted);
+  font-size: 13px;
+}
+.login-trust span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--dc-success);
+}
+.login-panel {
+  align-self: center;
+  width: min(100%, 470px);
+  margin: 0 auto;
+  padding: 38px;
+  background: rgba(255, 253, 249, 0.96);
+  border-radius: 24px;
+  box-shadow: 0 22px 60px rgba(80, 50, 30, 0.11);
+}
+.login-panel-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.login-panel-brand img {
+  width: 36px;
+  height: 36px;
+}
+.login-panel h2 {
+  margin: 28px 0 5px;
+  font-size: 28px;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+}
+.login-panel > p {
+  margin: 0 0 24px;
+  color: var(--dc-muted);
+}
+.login-panel .el-input__wrapper {
+  min-height: 43px;
+}
+.login-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 5px;
+  border-radius: 12px;
+}
+.login-panel .login-footnote {
+  margin: 20px 0 0;
+  font-size: 12px;
+}
+@media (max-width: 1280px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

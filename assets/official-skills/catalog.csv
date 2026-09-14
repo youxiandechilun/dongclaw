@@ -1,0 +1,11 @@
+assistant_slug,assistant_code,display_name,avatar,scene_code,billing_rule_key,sort_order,skill_dirs
+dong-wenwen,DONG_WENWEN,dong文文,01-dong文文-Word文档.png,DOCUMENT_WORK,OFFICIAL_DOCUMENT_STANDARD,10,01-document-drafting|02-docx-delivery|03-document-review|@shared/produce-long-video
+dong-biaobiao,DONG_BIAOBIAO,dong表表,02-dong表表-Excel数据.png,SPREADSHEET_WORK,OFFICIAL_SPREADSHEET_STANDARD,20,01-data-cleaning|02-spreadsheet-analysis|03-chart-quality|@shared/produce-long-video
+dong-caicai,DONG_CAICAI,dong财财,03-dong财财-会计财务.png,FINANCE_WORK,OFFICIAL_FINANCE_STANDARD,30,01-reconciliation|02-variance-analysis|03-financial-statements|04-audit-support|@shared/produce-long-video
+dong-mama,DONG_MAMA,dong码码,04-dong码码-编程自动化.png,CODE_WORK,OFFICIAL_CODE_STANDARD,40,01-requirements-plan|02-test-driven-development|03-systematic-debugging|04-verification|@shared/produce-long-video
+dong-yanyan,DONG_YANYAN,dong演演,05-dong演演-PPT汇报.png,PRESENTATION_WORK,OFFICIAL_PRESENTATION_STANDARD,50,01-presentation-story|02-pptx-delivery|03-speaker-prep|@shared/produce-long-video
+dong-yanyan-research,DONG_YANYAN_RESEARCH,dong研研,06-dong研研-资料研究.png,RESEARCH_WORK,OFFICIAL_RESEARCH_STANDARD,60,01-search-strategy|02-source-management|03-fact-check|04-research-synthesis|@shared/produce-long-video
+dong-cece,DONG_CECE,dong策策,07-dong策策-项目策划.png,PLANNING_WORK,OFFICIAL_PLANNING_STANDARD,70,01-goal-brief|02-brainstorming|03-project-plan|04-risk-status|@shared/produce-long-video
+dong-youyou,DONG_YOUYOU,dong邮邮,08-dong邮邮-邮件日程.png,COMMUNICATION_WORK,OFFICIAL_COMMUNICATION_STANDARD,80,01-professional-email|02-meeting-minutes|03-schedule-actions|@shared/produce-long-video
+dong-yiyi,DONG_YIYI,dong译译,09-dong译译-翻译润色.png,TRANSLATION_WORK,OFFICIAL_TRANSLATION_STANDARD,90,01-context-translation|02-terminology-qa|@shared/produce-long-video
+dong-chuangchuang,DONG_CHUANGCHUANG,dong创创,10-dong创创-视觉创意.png,CREATIVE_WORK,OFFICIAL_CREATIVE_STANDARD,100,01-creative-brief|02-image-prompt|03-brand-visual-review|04-social-content|@shared/produce-long-video

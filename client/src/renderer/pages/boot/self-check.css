@@ -1,0 +1,210 @@
+.self-check__panel {
+  overflow: hidden;
+  height: 100%;
+  padding: var(--dc-space-6);
+  border-radius: var(--dc-radius);
+  background: var(--dc-surface-sub);
+}
+
+.self-check__stage {
+  display: grid;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: var(--dc-space-5);
+  text-align: center;
+}
+
+.self-check__results {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  gap: var(--dc-space-4);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.self-check__result-list {
+  min-height: 0;
+  padding-right: var(--dc-space-2);
+  overflow-y: auto;
+}
+
+.self-check__actions {
+  flex: none;
+}
+
+.self-check__copy {
+  display: grid;
+  max-width: 390px;
+  gap: var(--dc-space-1);
+}
+
+.self-check__visual {
+  position: relative;
+  display: grid;
+  width: 136px;
+  height: 136px;
+  place-items: center;
+}
+
+.self-check__visual::before,
+.self-check__visual::after {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dc-accent);
+  box-shadow: 0 0 0 5px var(--dc-accent-weak);
+  content: '';
+}
+
+.self-check__visual::before { left: 11px; top: 66px; }
+.self-check__visual::after { right: 11px; top: 66px; }
+
+.self-check__core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--dc-surface);
+  box-shadow: 0 8px 24px var(--dc-accent-shadow);
+  color: var(--dc-accent-strong);
+  place-items: center;
+}
+
+.self-check__visual--running .self-check__core {
+  animation: self-check-core 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
+}
+
+.self-check__core :deep(svg) {
+  width: 25px;
+  height: 25px;
+}
+
+.self-check__orbit {
+  position: absolute;
+  border: 1px solid var(--dc-accent-border);
+  border-radius: 50%;
+}
+
+.self-check__orbit--outer {
+  inset: 4px;
+  animation: self-check-orbit 2.8s linear infinite;
+}
+
+.self-check__orbit--inner {
+  border-style: dashed;
+  inset: 21px;
+  opacity: 0.72;
+}
+
+.self-check__probe {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--dc-surface-sub);
+  border-radius: 50%;
+  background: var(--dc-accent);
+  box-shadow: 0 4px 12px var(--dc-accent-shadow);
+  transform: translateX(-50%);
+}
+
+.self-check__sweep {
+  position: absolute;
+  border-radius: 50%;
+  background: conic-gradient(from 18deg, transparent 0deg 300deg, var(--dc-accent-weak) 348deg, var(--dc-accent-border) 360deg);
+  inset: 13px;
+  animation: self-check-orbit 2.8s linear infinite;
+}
+
+.self-check__phase {
+  min-height: 26px;
+  color: var(--dc-text-sub);
+  font-size: var(--dc-text-sm);
+}
+
+.self-check__progress {
+  display: grid;
+  width: min(100%, 340px);
+  gap: var(--dc-space-2);
+}
+
+.self-check__progress-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--dc-text-sub);
+  font-size: var(--dc-text-xs);
+}
+
+.self-check__progress-track {
+  display: block;
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--dc-radius-pill);
+  background: var(--dc-track);
+}
+
+.self-check__progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dc-accent);
+  box-shadow: 0 4px 12px var(--dc-accent-shadow);
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.self-check__result-head {
+  display: flex;
+  align-items: center;
+  gap: var(--dc-space-3);
+  padding-bottom: var(--dc-space-3);
+  border-bottom: 1px solid var(--dc-border);
+}
+
+.self-check__result-head > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.self-check__result-head strong {
+  font-size: var(--dc-text-md);
+}
+
+.self-check__result-head small {
+  color: var(--dc-text-sub);
+  font-size: var(--dc-text-xs);
+}
+
+.self-check__result-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dc-accent-weak);
+  color: var(--dc-accent);
+  place-items: center;
+}
+
+.self-check__result-icon--warning {
+  background: var(--dc-clay-weak);
+  color: var(--dc-clay);
+}
+
+.self-check__result-icon :deep(svg) {
+  width: 19px;
+  height: 19px;
+}
+
+@keyframes self-check-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes self-check-core {
+  from { box-shadow: 0 8px 24px var(--dc-accent-shadow); transform: scale(0.96); }
+  to { box-shadow: 0 12px 34px rgb(79 117 97 / 22%); transform: scale(1); }
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=dongclaw backend
+After=network-online.target mysqld.service
+Wants=network-online.target
+Requires=mysqld.service
+
+[Service]
+Type=simple
+User=dongclaw
+Group=dongclaw
+WorkingDirectory=/opt/dongclaw/current
+EnvironmentFile=/etc/dongclaw/dongclaw.env
+ExecStart=/usr/lib/jvm/jre-21-openjdk/bin/java -jar /opt/dongclaw/current/backend.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/log/dongclaw
+
+[Install]
+WantedBy=multi-user.target

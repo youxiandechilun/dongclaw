@@ -1,0 +1,7 @@
+interface:
+  display_name: "长视频自动制作"
+  short_description: "自动完成多素材分镜、镜头生成、剪辑、配乐与长视频成果交付"
+  brand_color: "#C96445"
+  default_prompt: "使用 $produce-long-video 把我上传的图片、视频和音乐自动制作成长视频。"
+policy:
+  allow_implicit_invocation: true

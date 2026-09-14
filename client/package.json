@@ -1,0 +1,64 @@
+{
+  "name": "dongclaw-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "type-check": "vue-tsc --noEmit",
+    "test": "vitest run && npm run type-check",
+    "build": "npm run type-check && vite build",
+    "package:portable": "npm run build && electron-builder --win portable",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.1",
+    "vite-plugin-electron": "^0.29.0",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.0.5"
+  },
+  "build": {
+    "appId": "com.dongclaw.client",
+    "productName": "dongclaw",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "afterPack": "build/after-pack.mjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../assets/logo.png",
+        "to": "logo.png"
+      }
+    ],
+    "win": {
+      "icon": "../assets/logo.ico",
+      "signExecutable": false,
+      "target": ["portable"],
+      "artifactName": "dongclaw-${version}-windows-portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "dongclaw-${version}-windows-portable.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

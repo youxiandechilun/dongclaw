@@ -1,0 +1,92 @@
+[
+  {
+    "provider": "火山方舟",
+    "capability": "模型目录",
+    "method": "GET",
+    "url": "https://ark.cn-beijing.volces.com/api/v3/models",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"AuthenticationError\",\"message\":\"the API key or AK/SK in the request is missing or invalid. request id: 0217869338182631f1c2502e2c4024a5d577df8bf366bf3c19d73\",\"param\":\"\",\"type\":\"Unauthorized\"}}"
+  },
+  {
+    "provider": "火山方舟",
+    "capability": "文本/视觉对话",
+    "method": "POST",
+    "url": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"AuthenticationError\",\"message\":\"the API key or AK/SK in the request is missing or invalid. request id: 0217869338384012abf1227a14b352d5dc70daecccf2aa564b2f5\",\"param\":\"\",\"type\":\"Unauthorized\"}}"
+  },
+  {
+    "provider": "火山方舟",
+    "capability": "图片生成",
+    "method": "POST",
+    "url": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"AuthenticationError\",\"message\":\"the API key or AK/SK in the request is missing or invalid. request id: 021786933858577d6bdab3051f46472bfd942e874cc5db08de0c8\",\"param\":\"\",\"type\":\"Unauthorized\"}}"
+  },
+  {
+    "provider": "火山方舟",
+    "capability": "视频生成任务",
+    "method": "POST",
+    "url": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"AuthenticationError\",\"message\":\"the API key or AK/SK in the request is missing or invalid. request id: 021786933879041265c448ee6909a398288d07ae906a66b6860f7\",\"param\":\"\",\"type\":\"Unauthorized\"}}"
+  },
+  {
+    "provider": "智谱开放平台",
+    "capability": "文本/视觉对话",
+    "method": "POST",
+    "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"1001\",\"message\":\"Header中未收到Authorization参数，无法进行身份验证。\"}}"
+  },
+  {
+    "provider": "智谱开放平台",
+    "capability": "图片生成",
+    "method": "POST",
+    "url": "https://open.bigmodel.cn/api/paas/v4/images/generations",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"1001\",\"message\":\"Header中未收到Authorization参数，无法进行身份验证。\"}}"
+  },
+  {
+    "provider": "智谱开放平台",
+    "capability": "视频生成任务",
+    "method": "POST",
+    "url": "https://open.bigmodel.cn/api/paas/v4/videos/generations",
+    "reachable": true,
+    "status": 401,
+    "content_type": "application/json",
+    "response_excerpt": "{\"error\":{\"code\":\"1001\",\"message\":\"Header中未收到Authorization参数，无法进行身份验证。\"}}"
+  },
+  {
+    "provider": "DeepSeek",
+    "capability": "模型目录",
+    "method": "GET",
+    "url": "https://api.deepseek.com/models",
+    "reachable": true,
+    "status": 401,
+    "content_type": "text/plain",
+    "response_excerpt": "Authentication Fails (governor)"
+  },
+  {
+    "provider": "DeepSeek",
+    "capability": "文本对话",
+    "method": "POST",
+    "url": "https://api.deepseek.com/chat/completions",
+    "reachable": true,
+    "status": 401,
+    "content_type": "text/plain",
+    "response_excerpt": "Authentication Fails (governor)"
+  }
+]
